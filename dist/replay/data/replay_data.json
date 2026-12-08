@@ -1,0 +1,74 @@
+[
+  {
+    "tick": 0,
+    "agent_id": "AGT-001",
+    "state": "ALLOCATING",
+    "morale": 0.85,
+    "posX": 12.5,
+    "posY": 40.2
+  },
+  {
+    "tick": 0,
+    "agent_id": "AGT-002",
+    "state": "ROUTING",
+    "morale": 0.78,
+    "posX": 45.0,
+    "posY": 22.8
+  },
+  {
+    "tick": 0,
+    "agent_id": "AGT-003",
+    "state": "AUDITING",
+    "morale": 0.92,
+    "posX": 70.1,
+    "posY": 65.4
+  },
+  {
+    "tick": 1,
+    "agent_id": "AGT-001",
+    "state": "ALLOCATING",
+    "morale": 0.88,
+    "posX": 15.2,
+    "posY": 41.0
+  },
+  {
+    "tick": 1,
+    "agent_id": "AGT-002",
+    "state": "DELIVERING",
+    "morale": 0.81,
+    "posX": 48.3,
+    "posY": 25.1
+  },
+  {
+    "tick": 1,
+    "agent_id": "AGT-003",
+    "state": "AUDITING",
+    "morale": 0.94,
+    "posX": 70.5,
+    "posY": 66.0
+  },
+  {
+    "tick": 2,
+    "agent_id": "AGT-001",
+    "state": "VERIFIED",
+    "morale": 0.91,
+    "posX": 18.0,
+    "posY": 42.5
+  },
+  {
+    "tick": 2,
+    "agent_id": "AGT-002",
+    "state": "DELIVERING",
+    "morale": 0.84,
+    "posX": 52.0,
+    "posY": 28.9
+  },
+  {
+    "tick": 2,
+    "agent_id": "AGT-003",
+    "state": "OPTIMIZING",
+    "morale": 0.95,
+    "posX": 71.2,
+    "posY": 67.3
+  }
+]

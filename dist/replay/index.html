@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthronomics — Deterministic Resource & Replay Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div style="padding:12px;background:#0d1b2d;color:#eef5ff"><a style="color:#8db8ff" href="../index.html">← Anthronomics home</a> · Sample replay; not live economic telemetry.</div>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Anthronomics</h1>
+        <p class="subtitle">Deterministic Supply Chain &amp; Resource Allocation Dashboard</p>
+      </div>
+      <div class="status-badge">FAIL-CLOSED: ACTIVE</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls card">
+      <div class="control-group">
+        <label for="tickSlider">Simulation Tick: <strong id="tickValue">0</strong></label>
+        <input type="range" id="tickSlider" min="0" max="2" value="0" step="1" />
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="label">Active Agents</span>
+          <span class="value" id="agentCount">0</span>
+        </div>
+        <div class="metric">
+          <span class="label">Avg Morale</span>
+          <span class="value" id="avgMorale">0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Spatial Allocation Map</h2>
+        <canvas id="mapCanvas" width="500" height="340"></canvas>
+      </div>
+      <div class="card">
+        <h2>Agent Telemetry</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Agent ID</th>
+              <th>State</th>
+              <th>Morale</th>
+              <th>Coordinates</th>
+            </tr>
+          </thead>
+          <tbody id="agentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

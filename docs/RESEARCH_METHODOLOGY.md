@@ -1,0 +1,7 @@
+# Research methodology
+
+All available numerical experiments are synthetic. The archived V8.10 short-run panel holds population=40, days=60, seeds=[1,2,3] fixed across external automation 0, 0.7, 1 and investment enabled/disabled. The V8.5 finance panel uses four modes, population 40/100, duration 30/60 and three matched seeds. These panels use different engine versions and are not directly causal comparisons. Historical V8.10 raw CSV includes longer experiments with different configurations; consult the bundled notes and original manifest before comparison.
+
+Report essential fill, unmet hours, duration and subgroup extremes where available; wealth Gini, money audit and liquidity alongside productive output. Do not infer welfare superiority from means. Baselines lack real-world calibration. For every future result retain exact manifest, model version, seed, raw output and failures. A proposed 80% community allocation is not an 80% income tax.
+
+The v0.2.0 staging API executes one-seed V8.10 manifests with the same engine source and an explicit allowlist of configuration fields. Progress is recorded after each completed day. Derived deprivation measures are computed from per-agent cumulative unmet hours after each day, separately from engine summaries. Parity compares original archived runs, direct execution and API records. The exploratory matrix holds seeds 1–2, 40 agents and 60 days; intervention settings vary one conceptual axis at a time. Full calibration, uncertainty analysis and independent holdout validation are still required.

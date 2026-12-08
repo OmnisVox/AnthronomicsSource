@@ -1,0 +1,11 @@
+# Conventional baseline calibration requirements
+
+The `pure_market` and `market_safety_net` modes are **illustrative** V8.10 configurations, not empirically calibrated conventional economies. Before claiming calibration, choose geography and period, map model quantities to measured units, estimate technology/sector capacity, resource and labor constraints, income distribution, prices, transfer policies, firm finance, behavioral responses, and shock processes. Hold out data for validation, report parameter uncertainty, distributional fit and sensitivity, and compare matched populations/seeds under both systems. Model omissions include endogenous prices, detailed housing/land markets, debt and credit networks, trade, public services, institutional incentives, migration and macro monetary policy.
+
+Candidate U.S. calibration data, not yet ingested:
+- BEA [regional GDP, income and input-output accounts](https://apps.bea.gov/API/signup/) for production and regional income.
+- BLS [hours worked, employment and productivity tables](https://www.bls.gov/productivity/tables/home.htm) for labor and capacity.
+- Census [ACS income, poverty and housing data](https://www.census.gov/programs-surveys/acs/data/data-via-api.html) for distributions and housing stress.
+- USDA ERS [Household Food Security in the United States in 2024](https://ers.usda.gov/sites/default/files/_laserfiche/publications/113623/ERR-358.pdf?v=18380) for independent food-access validation targets.
+
+These sources do not by themselves map cleanly onto synthetic model units; conversion and uncertainty must be published before calibration. The 18-run matched matrix uses seeds 1–2 and 60 days for nine configurations. It is exploratory: community reference, resource scarcity, accelerated automation, lower community profit share, heterogeneity, a material shock, investment off, pure market and market safety net. In seed 1, investment-off recorded 3.3346 unmet hours/person/day and illustrative pure market 15.1183, but two seeds and uncalibrated assumptions cannot support claims of system superiority. Some automation output fields were null. Keep the full configurations and negative/null findings in `matched_matrix_data.json`.

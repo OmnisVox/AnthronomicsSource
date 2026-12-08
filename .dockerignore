@@ -1,0 +1,10 @@
+**/__pycache__
+**/*.pyc
+.git
+.openai
+stage_state
+archive
+docs
+tests
+*.zip
+*.sqlite3

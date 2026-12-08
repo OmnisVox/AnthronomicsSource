@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anthronomics — Visual Economy Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--panel2:#11243a;--line:#243b55;--text:#eef5ff;--muted:#9db0c7;--good:#55d98b;--warn:#f2c14e;--bad:#ff6b6b;--accent:#7aa7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#06101d,#0a1728 55%,#07111f);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,select,input{font:inherit}.app{max-width:1180px;margin:auto;padding:18px}.head{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:clamp(24px,4vw,38px);margin:0}.sub{color:var(--muted);margin-top:4px}.badge{border:1px solid var(--line);background:#0b1a2b;padding:8px 12px;border-radius:999px;color:#bcd0e7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.panel{background:rgba(13,27,45,.94);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0004}
+.card{padding:13px}.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.value{font-size:clamp(22px,4vw,34px);font-weight:800;margin-top:3px}
+.main{display:grid;grid-template-columns:1.45fr .75fr;gap:12px;margin-top:12px}.panel{padding:14px}.panel h2{margin:0 0 10px;font-size:18px}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.control{background:#0a1728;border:1px solid var(--line);padding:10px;border-radius:12px}.control label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+select,input[type=range]{width:100%}select{background:#081422;color:white;border:1px solid #34506d;padding:9px;border-radius:9px}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}button{min-height:48px;border:0;border-radius:12px;font-weight:800;color:white;background:#27466d;padding:10px;touch-action:manipulation}
+button.primary{background:#356fe0}button.danger{background:#a84141}button.shock{background:#7b5b22}button:active{transform:translateY(1px)}
+.barRow{margin:10px 0}.barTop{display:flex;justify-content:space-between;color:#c8d8ea;font-size:13px}.bar{height:12px;background:#07101c;border-radius:999px;overflow:hidden;margin-top:5px;border:1px solid #20364f}.fill{height:100%;background:linear-gradient(90deg,#4d83e8,#63d49a);width:50%;transition:width .18s}
+#chart{width:100%;height:260px;background:#081522;border-radius:12px;border:1px solid var(--line);display:block}.legend{font-size:12px;color:var(--muted);margin-top:7px}
+.log{height:210px;overflow:auto;background:#07111e;border:1px solid var(--line);border-radius:12px;padding:9px;font-size:13px}.log div{padding:5px 2px;border-bottom:1px solid #14283e}
+.report{position:fixed;inset:0;background:#02060bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.report.open{display:flex}.reportBox{width:min(760px,100%);max-height:92vh;overflow:auto;background:#0c1b2c;border:1px solid #365270;border-radius:20px;padding:20px}.verdict{font-size:clamp(28px,6vw,46px);font-weight:900;margin:4px 0 8px}.reportGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.reportStat{background:#081522;padding:10px;border-radius:11px}.reportStat b{display:block;font-size:20px}.explain{line-height:1.5;color:#d2deec}
+.footer{color:#7f96ae;font-size:11px;margin:14px 2px}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.buttons{grid-template-columns:repeat(2,1fr)}.reportGrid{grid-template-columns:repeat(2,1fr)}}
+
+  .worldWrap{position:relative;height:330px;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:
+      radial-gradient(circle at 18% 25%,rgba(95,211,148,.13),transparent 24%),
+      radial-gradient(circle at 82% 28%,rgba(120,169,255,.13),transparent 22%),
+      linear-gradient(180deg,#0b1c2a,#07131f)}
+  #world{width:100%;height:100%;display:block}
+  .worldHud{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .chip{background:rgba(5,13,22,.78);border:1px solid #29435c;border-radius:999px;padding:6px 9px;font-size:12px}
+  .pulseKey{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .visualNote{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.4}
+
+</style>
+</head>
+<body>
+<div style="padding:12px;background:#0d1b2d;color:#eef5ff"><a style="color:#8db8ff" href="index.html">← Anthronomics home</a> · Illustrative standalone model; not the Python engine.</div>
+<div class="app">
+  <div class="head"><div><h1>Anthronomics</h1><div class="sub">Standalone economic systems demo · dual ledgers · adaptive governors · shocks</div></div><div class="badge" id="status">Ready</div></div>
+  <div class="grid">
+    <div class="card"><div class="label">Day</div><div class="value" id="day">0 / 180</div></div>
+    <div class="card"><div class="label">Essential Access</div><div class="value good" id="access">100%</div></div>
+    <div class="card"><div class="label">Ecology</div><div class="value good" id="eco">82%</div></div>
+    <div class="card"><div class="label">Resources</div><div class="value" id="resources">100%</div></div>
+    <div class="card"><div class="label">Market Wealth</div><div class="value" id="wealth">100</div></div>
+    <div class="card"><div class="label">Inequality</div><div class="value" id="ineq">0.20</div></div>
+    <div class="card"><div class="label">Production</div><div class="value" id="prod">100%</div></div>
+    <div class="card"><div class="label">Governor Actions</div><div class="value" id="actions">0</div></div>
+  </div>
+
+  <div class="main">
+    <div class="panel">
+      <h2>Live economy</h2>
+      <div class="worldWrap">
+        <canvas id="world" width="900" height="330"></canvas>
+        <div class="worldHud">
+          <span class="chip"><i class="pulseKey" style="background:#78a9ff"></i>Needs flow</span>
+          <span class="chip"><i class="pulseKey" style="background:#e4b84f"></i>Market flow</span>
+          <span class="chip"><i class="pulseKey" style="background:#5fd394"></i>Ecology</span>
+        </div>
+      </div>
+      <div class="visualNote">Agents move between households, essentials, and the market. Flow intensity and system condition are driven by the same live simulation state shown below.</div>
+      <h2 style="margin-top:16px">System trajectory</h2>
+      <canvas id="chart" width="800" height="260"></canvas>
+      <div class="legend">Blue: essential access · Green: ecology · Gold: resources · White: production</div>
+      <div class="barRow"><div class="barTop"><span>Needs-credit coverage</span><span id="needTxt">100%</span></div><div class="bar"><div class="fill" id="needBar"></div></div></div>
+      <div class="barRow"><div class="barTop"><span>Material reserve</span><span id="resTxt">100%</span></div><div class="bar"><div class="fill" id="resBar"></div></div></div>
+      <div class="buttons">
+        <button class="primary" id="runBtn">▶ Run</button><button id="fastBtn">⚡ Run to End</button>
+        <button id="pauseBtn">Ⅱ Pause</button><button id="resetBtn">↻ Reset</button>
+        <button class="shock" id="supplyBtn">Supply Shock</button><button class="shock" id="ecoBtn">Ecology Shock</button>
+        <button class="shock" id="marketBtn">Market Shock</button><button class="danger" id="comboBtn">Combined Shock</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Demo setup</h2>
+        <div class="controls">
+          <div class="control"><label>Scenario</label><select id="scenario"><option value="balanced">Balanced baseline</option><option value="scarce">Resource scarcity</option><option value="fragile">Ecologically fragile</option><option value="unequal">High market inequality</option></select></div>
+          <div class="control"><label>Run length</label><select id="length"><option>90</option><option selected>180</option><option>365</option></select></div>
+          <div class="control"><label>Population</label><select id="population"><option>100</option><option selected>500</option><option>1000</option><option>2500</option></select></div>
+          <div class="control"><label>Governors</label><select id="governors"><option value="on" selected>Adaptive ON</option><option value="off">OFF</option></select></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px"><h2>Event log</h2><div class="log" id="log"></div></div>
+    </div>
+  </div>
+  <div class="footer">MVP demonstration model inspired by the EconSim V8.5 research architecture. This is a toy hypothesis test bed, not a calibrated real economy.</div>
+</div>
+
+<div class="report" id="report"><div class="reportBox">
+  <div class="label">Run report</div><div class="verdict" id="verdict">Stable</div><div class="explain" id="summary"></div>
+  <div class="reportGrid" id="reportGrid"></div><div class="explain" id="why"></div>
+  <div class="buttons"><button class="primary" id="againBtn">Run Again</button><button id="closeBtn">Close Report</button></div>
+</div></div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let timer=null, running=false, fast=false, s=null, worldT=0, worldRAF=null;
+
+function seeded(seed=1234567){let x=seed>>>0;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
+let rnd=seeded();
+
+function init(){
+ clearInterval(timer); running=false; fast=false; rnd=seeded(1234567);
+ const sc=$("scenario").value, days=+$("length").value, pop=+$("population").value;
+ let eco=82,res=100,ineq=.20,wealth=100;
+ if(sc==="scarce")res=58;if(sc==="fragile")eco=56;if(sc==="unequal")ineq=.55;
+ s={day:0,days,pop,access:100,eco,res,ineq,wealth,prod:100,actions:0,unmet:0,shocks:[],history:[],scenario:sc,minAccess:100,minEco:eco,minRes:res,maxIneq:ineq,recovered:true};
+ log("New "+days+"-day run initialized ("+sc+")."); update(); draw();
+}
+function log(msg){const d=document.createElement("div");d.textContent="Day "+(s?s.day:0)+": "+msg;$("log").prepend(d);while($("log").children.length>35)$("log").lastChild.remove()}
+function governor(){
+ if($("governors").value!=="on")return;
+ let acted=false;
+ if(s.access<98){s.prod+=2.1;s.access+=1.0;acted=true}
+ if(s.eco<62){s.prod-=1.0;s.eco+=.48;acted=true}
+ if(s.res<45){s.prod-=1.1;s.res+=.16;acted=true}
+ if(s.ineq>.48){s.ineq-=.006;acted=true}
+ if(acted){s.actions++; if(s.actions%12===1)log("Adaptive governors intervened.")}
+}
+function step(){
+ if(s.day>=s.days){finish();return}
+ s.day++;
+ const demand=(s.pop/500)*(0.85+0.3*rnd());
+ const capacity=s.prod/100;
+ let accessPressure=Math.max(0,demand-capacity)*1.7;
+ s.access += .10-accessPressure;
+ s.prod += (100-s.prod)*.018 + (rnd()-.5)*.25;
+ s.eco += .09 - Math.max(0,s.prod-92)*.012 - demand*.025 + (rnd()-.5)*.10;
+ s.res -= demand*(.055+.00045*s.prod);
+ s.wealth += (.18 + (s.prod-100)*.012) * (1-s.ineq*.35) + (rnd()-.5)*.25;
+ s.ineq += .00045*(s.wealth>110?1:-.35)+(rnd()-.5)*.0007;
+ governor();
+ s.access=clamp(s.access,0,100);s.eco=clamp(s.eco,0,100);s.res=clamp(s.res,0,100);s.prod=clamp(s.prod,45,145);s.ineq=clamp(s.ineq,.05,.85);s.wealth=Math.max(0,s.wealth);
+ if(s.res<20)s.access-=.28;if(s.eco<25)s.prod-=.35;
+ s.unmet+=Math.max(0,100-s.access)*s.pop/100;
+ s.minAccess=Math.min(s.minAccess,s.access);s.minEco=Math.min(s.minEco,s.eco);s.minRes=Math.min(s.minRes,s.res);s.maxIneq=Math.max(s.maxIneq,s.ineq);
+ s.history.push({a:s.access,e:s.eco,r:s.res,p:s.prod});
+ if(s.history.length>365)s.history.shift();
+ if(s.day%10===0||!fast){update();draw()}
+ if(s.access<=25||s.eco<=8||s.res<=2){log("Critical system threshold reached.");finish()}
+}
+function shock(type){
+ if(!s||s.day>=s.days)return;
+ s.shocks.push({type,day:s.day});
+ if(type==="supply"){s.res-=22;s.prod-=13;log("Supply shock: reserves and productive capacity hit.")}
+ if(type==="ecology"){s.eco-=24;s.prod-=5;log("Ecology shock: environmental capacity damaged.")}
+ if(type==="market"){s.wealth*=.72;s.ineq+=.12;log("Market shock: wealth contraction and inequality spike.")}
+ if(type==="combined"){s.res-=18;s.eco-=18;s.prod-=15;s.wealth*=.75;s.ineq+=.10;log("Combined shock applied.")}
+ update();draw();
+}
+function run(toEnd=false){
+ if(s.day>=s.days)init(); running=true;fast=toEnd;$("status").textContent=toEnd?"Running fast":"Running";
+ clearInterval(timer);
+ if(toEnd){let guard=0;while(running&&s.day<s.days&&guard++<5000)step(); if(running)finish()}
+ else timer=setInterval(()=>{if(running)step()},80);
+}
+function pause(){running=false;clearInterval(timer);$("status").textContent="Paused";update()}
+function finish(){
+ if(!s||$("report").classList.contains("open"))return;
+ running=false;clearInterval(timer);update();draw();$("status").textContent="Run complete";
+ let verdict,cls,reason;
+ if(s.access<35||s.minAccess<20){verdict="Access Failure";cls="bad";reason="Essential access fell below a viable level; productive/material constraints overwhelmed the allocation system."}
+ else if(s.eco<15){verdict="Ecological Collapse";cls="bad";reason="Ecological capacity crossed a critical threshold and could no longer support stable production."}
+ else if(s.res<6){verdict="Resource Failure";cls="bad";reason="Finite material reserves were depleted faster than the system could conserve or recover them."}
+ else if(s.shocks.length && s.access>94 && s.eco>40 && s.res>15){verdict="Recovered After Shock";cls="good";reason="The system absorbed the imposed shock and restored essential access while retaining ecological and material headroom."}
+ else if(s.access>97&&s.eco>45&&s.res>18){verdict="Stable";cls="good";reason="Essential access remained high and no critical ecological or material threshold was crossed."}
+ else {verdict="Strained but Operating";cls="warn";reason="The economy remained functional, but one or more reserves ended close to a failure boundary."}
+ $("verdict").textContent=verdict;$("verdict").className="verdict "+cls;
+ $("summary").textContent="The run ended on day "+s.day+" of "+s.days+" with "+s.shocks.length+" shock"+(s.shocks.length===1?"":"s")+" and "+s.actions+" adaptive governor interventions.";
+ $("reportGrid").innerHTML=[
+ ["Final access",s.access.toFixed(1)+"%"],["Lowest access",s.minAccess.toFixed(1)+"%"],["Final ecology",s.eco.toFixed(1)+"%"],
+ ["Final resources",s.res.toFixed(1)+"%"],["Market wealth",s.wealth.toFixed(1)],["Inequality",s.ineq.toFixed(2)]
+ ].map(x=>'<div class="reportStat"><span class="label">'+x[0]+'</span><b>'+x[1]+'</b></div>').join("");
+ $("why").innerHTML="<b>Why:</b> "+reason+"<br><br><b>Interpretation:</b> needs credits protect baseline access from market wealth, but they cannot manufacture physical capacity. Ecology, resources, production, and governance still determine whether the promise of access is physically supportable.";
+ $("report").classList.add("open");
+}
+function tone(el,v,lo,mid){el.className="value "+(v<lo?"bad":v<mid?"warn":"good")}
+function update(){
+ $("day").textContent=s.day+" / "+s.days;$("access").textContent=s.access.toFixed(1)+"%";$("eco").textContent=s.eco.toFixed(1)+"%";$("resources").textContent=s.res.toFixed(1)+"%";
+ $("wealth").textContent=s.wealth.toFixed(1);$("ineq").textContent=s.ineq.toFixed(2);$("prod").textContent=s.prod.toFixed(0)+"%";$("actions").textContent=s.actions;
+ $("needTxt").textContent=s.access.toFixed(1)+"%";$("needBar").style.width=s.access+"%";$("resTxt").textContent=s.res.toFixed(1)+"%";$("resBar").style.width=s.res+"%";
+ tone($("access"),s.access,70,95);tone($("eco"),s.eco,30,55);tone($("resources"),s.res,15,35);
+}
+
+function drawWorld(){
+ const c=$("world"); if(!c||!s)return;
+ const dpr=Math.min(devicePixelRatio||1,2), W=c.clientWidth, H=330;
+ c.width=W*dpr;c.height=H*dpr;const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);
+ x.clearRect(0,0,W,H); worldT+=running?0.018:0.004;
+
+ const access=s.access/100, eco=s.eco/100, res=s.res/100, prod=s.prod/100, wealth=Math.min(1.4,s.wealth/120);
+ const nodes=[
+  {x:W*.15,y:H*.52,r:38,label:"HOUSEHOLDS",sub:Math.round(s.pop)+" agents",col:"#78a9ff"},
+  {x:W*.50,y:H*.28,r:42,label:"ESSENTIALS",sub:s.access.toFixed(0)+"% access",col:"#9b8cff"},
+  {x:W*.82,y:H*.52,r:40,label:"MARKET",sub:"wealth "+s.wealth.toFixed(0),col:"#e4b84f"},
+  {x:W*.50,y:H*.76,r:42,label:"PRODUCTION",sub:s.prod.toFixed(0)+"% output",col:"#d982ff"}
+ ];
+ // ecology/resource ground bands
+ x.fillStyle="rgba(95,211,148,"+(0.04+eco*.12)+")";x.fillRect(0,H-45,W,45);
+ x.fillStyle="rgba(228,184,79,"+(0.03+res*.08)+")";x.fillRect(0,H-18,W,18);
+ x.font="11px system-ui";x.fillStyle="#9eb0c3";
+ x.fillText("ECOLOGY "+s.eco.toFixed(0)+"%",12,H-27);x.fillText("MATERIAL RESERVE "+s.res.toFixed(0)+"%",12,H-8);
+
+ function link(a,b,col,strength,phase){
+   x.strokeStyle=col;x.globalAlpha=.16+strength*.34;x.lineWidth=2+strength*3;
+   x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+   const count=3+Math.round(strength*5);
+   for(let i=0;i<count;i++){
+     let t=(worldT*(.55+strength*.5)+i/count+phase)%1;
+     let px=a.x+(b.x-a.x)*t, py=a.y+(b.y-a.y)*t;
+     x.globalAlpha=.45+strength*.45;x.fillStyle=col;x.beginPath();x.arc(px,py,2.2+strength*1.8,0,Math.PI*2);x.fill();
+   } x.globalAlpha=1;
+ }
+ link(nodes[0],nodes[1],"#78a9ff",access,0);
+ link(nodes[1],nodes[3],"#9b8cff",Math.min(1,prod),.2);
+ link(nodes[3],nodes[2],"#e4b84f",Math.min(1,wealth),.4);
+ link(nodes[2],nodes[0],"#e4b84f",Math.max(.2,1-s.ineq),.6);
+ link(nodes[3],nodes[0],"#78a9ff",access*.8,.8);
+
+ // orbiting agents: deterministic, visually responsive to inequality/access
+ const n=Math.min(34,10+Math.round(s.pop/100));
+ for(let i=0;i<n;i++){
+   const ang=i*2.399+worldT*(.45+(i%5)*.035);
+   const rr=75+(i%7)*12;
+   const cx=W*.5+Math.cos(ang)*rr*(W/900), cy=H*.51+Math.sin(ang*1.07)*rr*.58;
+   const struggling=(i/n)<Math.max(0,(1-access)+s.ineq*.12);
+   x.fillStyle=struggling?"#ff7b72":"#d8e5f2";x.globalAlpha=.72;
+   x.beginPath();x.arc(cx,cy,2.7,0,Math.PI*2);x.fill();
+ }
+ x.globalAlpha=1;
+
+ for(const n of nodes){
+   const glow=.15+.10*Math.sin(worldT*3+n.x);
+   x.shadowBlur=18;x.shadowColor=n.col;x.fillStyle="rgba(9,22,35,.96)";
+   x.strokeStyle=n.col;x.lineWidth=2;x.beginPath();x.arc(n.x,n.y,n.r,0,Math.PI*2);x.fill();x.stroke();
+   x.shadowBlur=0;x.textAlign="center";x.fillStyle="#f3f7fb";x.font="700 11px system-ui";x.fillText(n.label,n.x,n.y-2);
+   x.fillStyle="#9eb0c3";x.font="10px system-ui";x.fillText(n.sub,n.x,n.y+13);
+ }
+ // shock ripple
+ if(s.shocks.length){
+   const last=s.shocks[s.shocks.length-1], age=s.day-last.day;
+   if(age<16){
+     const rr=18+age*9;x.strokeStyle="rgba(255,123,114,"+(1-age/16)+")";x.lineWidth=3;
+     x.beginPath();x.arc(W*.5,H*.51,rr,0,Math.PI*2);x.stroke();
+   }
+ }
+ x.textAlign="left";
+}
+function animateWorld(){drawWorld();worldRAF=requestAnimationFrame(animateWorld)}
+
+function draw(){
+ const c=$("chart"),ctx=c.getContext("2d"),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=260*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ const W=c.clientWidth,H=260;ctx.clearRect(0,0,W,H);ctx.strokeStyle="#17304a";ctx.lineWidth=1;
+ for(let y=20;y<H;y+=55){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ const series=[["a","#78a9ff"],["e","#5fd394"],["r","#e4b84f"],["p","#e8eef7"]];
+ for(const [k,col] of series){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();s.history.forEach((d,i)=>{let x=s.history.length<2?0:i/(s.history.length-1)*W;let v=k==="p"?d[k]/1.45:d[k];let y=H-clamp(v,0,100)/100*(H-8)-4;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+}
+$("runBtn").onclick=()=>run(false);$("fastBtn").onclick=()=>run(true);$("pauseBtn").onclick=pause;$("resetBtn").onclick=init;
+$("supplyBtn").onclick=()=>shock("supply");$("ecoBtn").onclick=()=>shock("ecology");$("marketBtn").onclick=()=>shock("market");$("comboBtn").onclick=()=>shock("combined");
+["scenario","length","population","governors"].forEach(id=>$(id).onchange=init);
+$("againBtn").onclick=()=>{$("report").classList.remove("open");init();run(false)};$("closeBtn").onclick=()=>$("report").classList.remove("open");
+window.addEventListener("resize",()=>{draw();drawWorld()});init();animateWorld();
+})();
+</script>
+</body></html>
