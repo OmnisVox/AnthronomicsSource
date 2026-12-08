@@ -1,5 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id), form=$('setup');
+const durationPreset=$('duration-preset'), durationDays=form.elements.namedItem('days');
+durationPreset.addEventListener('change',()=>{if(durationPreset.value)durationDays.value=durationPreset.value;});
+durationDays.addEventListener('input',()=>{durationPreset.value=[...durationPreset.options].some(o=>o.value===durationDays.value)?durationDays.value:'';});
 let current=null, token='', timer=null, archived=[], pair=null;
 const metricFields=[['Essential fill rate','essential_fill_rate'],['Unmet hours/person/day','all_unmet_pc_day'],['Bottom 10% unmet/day','bottom10_unmet_per_day'],['Employment hours','employment_hours'],['Luxury labor hours/day','luxury_labor_hours_per_day'],['Liquid wealth Gini','all_wealth_gini_end'],['Fund coverage','fund_coverage_ratio'],['Money residual','money_conservation_max_abs_residual']];
 function config(){const f=new FormData(form), p={regime:f.get('regime'),population:Number(f.get('population')),days:Number(f.get('days')),seed:Number(f.get('seed')),automation:Number(f.get('automation')),invest:f.has('invest'),overrides:{}};for(const [field,key] of [['profit_fund_share','regime.profit_fund_share'],['primary_availability','config.primary_availability'],['resource_start','config.resource_start'],['heterogeneity','config.heterogeneity']])if(f.get(field)!=='')p.overrides[key]=Number(f.get(field));if(f.get('shock')!=='none')p.shock={kind:f.get('shock'),start_day:Math.min(5,p.days-1),duration_days:Math.max(1,p.days-Math.min(5,p.days-1)),severity:Number(f.get('severity'))};return p}
