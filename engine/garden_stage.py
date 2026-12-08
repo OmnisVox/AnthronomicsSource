@@ -31,11 +31,13 @@ ENGINE_VERSION = '8.10-base-dividend-community-investment'
 MAX_BODY = 16_384
 MAX_WAITING = 8
 TIMEOUT = 90
+MAX_DAYS = 3650
+DURATION_PRESETS = [90, 182, 365, 730, 1825, 3650]
 MAX_OUTPUT = 8 * 1024 * 1024
 # Explicit model fields; no arbitrary manifest patching.
 PARAMS = {
     'population': {'type':'integer','minimum':10,'maximum':100,'default':40},
-    'days': {'type':'integer','minimum':1,'maximum':90,'default':60},
+    'days': {'type':'integer','minimum':1,'maximum':MAX_DAYS,'default':60,'presets':DURATION_PRESETS},
     'seed': {'type':'integer','minimum':0,'maximum':2147483647,'default':1},
     'automation': {'type':'number','minimum':0,'maximum':1,'default':0},
     'invest': {'type':'boolean','default':True},
@@ -49,8 +51,8 @@ OVERRIDES = {
     'social.labor_supply_scale': (0.1,2.0),
     'invest.base_dividend_per_capita': (0.0,2.0),
     'invest.invest_rate': (0.0,1.0),
-    'transition.start_day': (0,90),
-    'transition.end_day': (0,90),
+    'transition.start_day': (0,MAX_DAYS),
+    'transition.end_day': (0,MAX_DAYS),
 }
 SHOCKS = ('primary_material','production_capacity','finance_market_haircut')
 LOCK = threading.RLock()
