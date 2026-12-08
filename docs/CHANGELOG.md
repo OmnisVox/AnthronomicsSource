@@ -19,3 +19,8 @@
 - Kept original EconoSim V8.10 untouched; worker now runs with a minimal environment.
 - Added matched-seed illustrative comparison controls, human-outcome table and an engine-derived daily chart to staging UI.
 - Added staging deployment, cost and rollback guidance. No production publishing or domain attachment.
+
+## Staging duration expansion candidate — 2026-12-08
+- Added 90, 182, 365, 730, 1825 and 3650-day presets; retained custom day entry and existing 60-day default.
+- Expanded staging API duration and transition bounds to 3650 days. Years use a fixed 365-day convention; half-year uses 182 days.
+- Preserved original engine, authentication, single-worker concurrency, 70-second CPU and 90-second wall limits, and 8 MiB result cap. Long runs require benchmark verification; no production approval implied. Legacy local adapter remains unchanged.
