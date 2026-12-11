@@ -22,11 +22,12 @@ try:
         page.wait_for_url('**/live.html')
         run=page.get_by_role('button',name='Run simulation',exact=True)
         expect(run).to_be_enabled(timeout=15000)
-        page.get_by_label('Economic regime').select_option('hybrid')
+        page.get_by_label('Economic rules').select_option('hybrid')
         page.get_by_label('Population').fill('10')
         page.get_by_label('Days',exact=True).fill('3')
+        page.locator('#advanced summary').click()
         page.get_by_label('Random seed').fill('907')
-        page.get_by_label('External automation').fill('0.5')
+        page.get_by_label('Target labor replaced by automation (%)').fill('50')
         page.get_by_label('Initial material reserve').fill('42')
         run.click()
         expect(page.get_by_text('New run · 10 people · 3 days · seed 907.')).to_be_visible(timeout=30000)
@@ -36,6 +37,9 @@ try:
         report=json.loads(Path(downloaded.value.path()).read_text())
         assert report['config']['regime']=='hybrid' and report['config']['automation']==.5
         assert report['config']['overrides']['config.resource_start']==42 and len(report['daily'])==3
+        assert report['config']['overrides']['transition.end_day']==1 and report['daily'][-1]['automation_level']==.5
+        expect(page.get_by_role('heading',name='Essential orders filled')).to_be_visible()
+        expect(page.get_by_role('img',name='Daily employment hours',exact=False)).to_be_visible()
         assert not errors,errors
         print('Browser verified mobile layout, guest submission, real run, results and JSON export.')
 finally:

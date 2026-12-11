@@ -13,3 +13,5 @@ Candidate source is locally testable and ready for isolated Railway staging eval
 ## Bounded public simulator preview (2026-12-11)
 
 This narrowly scoped preview adds public single-run submission, progress, and filtered result export, following the owner's request to publish the simulator on the garden domain. It does not make the staging API public, change the research site's domain, or remove calibration limitations. Public admissions have a persistent shared quota, a bounded queue, hashed result keys, and a retention window. It is not a multi-tenant production job service or a scale claim.
+
+The later visitor-facing update adds a plain-language outcome scorecard and a source-backed daily hours-worked chart. Public runs can cover a full simulated year. Positive external automation targets in the visitor form use an explicit midpoint rollout; otherwise the archived configuration starts at day 90 and would be invisible on short runs. This changes public form inputs, not the engine or the saved runs.

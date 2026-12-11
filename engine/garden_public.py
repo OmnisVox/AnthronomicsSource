@@ -15,6 +15,7 @@ LIMIT=12
 PENDING=2
 RETENTION=2*DAY
 MAX_POP=60
+MAX_DAYS=365
 METRICS=('essential_fill_rate','all_unmet_pc_day','bottom10_unmet_per_day',
          'employment_hours','all_wealth_gini_end','fund_coverage_ratio','money_conservation_max_abs_residual')
 
@@ -50,7 +51,7 @@ def submit(h,s):
         if not 0<n<=4096:return error(h,400,'invalid_body_size')
         body=json.loads(h.rfile.read(n))
         if not isinstance(body,dict) or 'name' in body:return error(h,400,'invalid_configuration')
-        conf=s.validate({**body,'name':'public-run'})
+        conf=s.validate({**body,'name':'public-run'},max_days=MAX_DAYS)
         if conf['population']>MAX_POP:return error(h,400,'invalid_population')
         shock=conf.get('shock')
         if shock and shock['start_day']+shock['duration_days']>conf['days']:
@@ -77,7 +78,7 @@ def submit(h,s):
 def get(h,s,path):
     if path==PREFIX:
         return h.respond(200,{'enabled':enabled(),'engine':s.ENGINE_VERSION,
-            'parameters':{**s.PARAMS,'population':{**s.PARAMS['population'],'maximum':MAX_POP}},
+            'parameters':{**s.PARAMS,'population':{**s.PARAMS['population'],'maximum':MAX_POP},'days':{**s.PARAMS['days'],'maximum':MAX_DAYS}},
             'limits':{'shared_runs_per_24h':LIMIT,'max_pending':PENDING,
                       'retention_hours':RETENTION//3600,'max_run_seconds':s.TIMEOUT}})
     match=re.fullmatch(PREFIX+r'/([0-9a-f]{24})(/result)?',path)
@@ -95,7 +96,7 @@ def get(h,s,path):
         return h.respond(200,{'id':ident,'engine':s.ENGINE_VERSION,'category':'newly_executed_simulation',
             'config':config,'metrics':{k:result['raw'][0].get(k) for k in METRICS},
             'human_outcomes':result.get('derived_human_outcomes',{}),
-            'daily':[{'day':i,'employment_hours':r.get('employment_hours')} for i,r in enumerate(result['daily'],1)]})
+            'daily':[{'day':i,'employment_hours':r.get('employment_hours'),'automation_level':r.get('automation_level')} for i,r in enumerate(result['daily'],1)]})
     finished=row['state']=='completed'
     progress={'completed_days':config['days'] if finished else 0,'total_days':config['days']}
     if row['state']=='running':

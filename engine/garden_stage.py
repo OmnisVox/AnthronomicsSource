@@ -80,23 +80,25 @@ def initialize():
         for row in con.execute("SELECT id FROM jobs WHERE state='queued' ORDER BY submitted_at"):
             QUEUE.append(row['id'])
 
-def validate(data):
+def validate(data, max_days=None):
     if not isinstance(data,dict) or set(data) - (set(PARAMS)|{'overrides','shock','name'}):
         raise ValueError('unknown_parameter')
     config={}
     for key,spec in PARAMS.items():
         value=data.get(key,spec['default'])
+        maximum=max_days if max_days is not None and key=='days' else spec.get('maximum')
         if spec['type']=='integer': good=type(value) is int
         elif spec['type']=='boolean': good=type(value) is bool
         elif spec['type']=='enum': good=isinstance(value,str) and value in spec['values']
         else: good=type(value) in (int,float)
-        if not good or (spec['type'] not in ('boolean','enum') and not spec['minimum']<=value<=spec['maximum']):
+        if not good or (spec['type'] not in ('boolean','enum') and not spec['minimum']<=value<=maximum):
             raise ValueError('invalid_'+key)
         config[key]=value
     ov=data.get('overrides',{})
     if not isinstance(ov,dict) or set(ov)-set(OVERRIDES):raise ValueError('invalid_overrides')
     for key,val in ov.items():
         low,high=OVERRIDES[key]
+        if max_days is not None and key.startswith('transition.'):high=config['days']
         if type(val) not in (int,float) or not low<=val<=high:raise ValueError('invalid_'+key)
     if 'transition.start_day' in ov and 'transition.end_day' in ov and ov['transition.start_day']>ov['transition.end_day']:
         raise ValueError('invalid_transition_order')

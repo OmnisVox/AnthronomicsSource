@@ -85,7 +85,7 @@ class Preview(unittest.TestCase):
         self.assertEqual(self.call('/api/v1/validate',{'days':2},headers={'Authorization':'Bearer fixture-only-private-token'})[0],200)
 
     def test_rejects_out_of_range_and_cross_site(self):
-        for data in ({'population':61},{'days':91},{'name':'not allowed'},{'unexpected':9},
+        for data in ({'population':61},{'days':366},{'name':'not allowed'},{'unexpected':9},
                      {'days':2,'shock':{'kind':'primary_material','start_day':1,'duration_days':2,'severity':.5}}):
             self.assertEqual(self.call(PATH,data)[0],400)
         self.assertEqual(self.call(PATH,{'days':2},headers={'Sec-Fetch-Site':'cross-site'})[0],403)

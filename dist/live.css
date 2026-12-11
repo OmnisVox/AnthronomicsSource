@@ -1,0 +1,16 @@
+.live-intro{padding:44px 24px}.live-intro p{max-width:68ch}.live-grid{align-items:start}
+.live-grid .hint{color:#b8cede;font-size:0.92rem;line-height:1.45;margin:4px 0 15px}
+.live-grid label{margin:12px 0 2px;font-weight:650}.live-grid input,.live-grid select{min-height:42px}
+.live-grid .check-row{display:flex;gap:10px;align-items:center}.live-grid .check-row input{min-height:0;flex:0 0 auto}
+.live-fields,.result-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.live-grid details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.live-grid summary{cursor:pointer;font-weight:650;min-height:38px;padding-top:5px}
+.live-grid .stage-output>p{margin-top:0}.run-context{color:#c3d9e9;margin:14px 0;font-size:.94rem}
+.result-cards{margin:14px 0}.result-card{padding:12px;border:1px solid #335370;border-radius:10px;background:#10243a}
+.result-card h3{margin:0;font-size:.95rem}.result-card .value{display:block;color:#eef8ff;font-size:1.45rem;font-weight:750;margin:6px 0}
+.result-card p{font-size:.9rem;line-height:1.45;color:#c4d8e6;margin:0}
+.result-card meter{display:block;width:100%;margin:9px 0;color:#6fd7cf}.chart-notes{margin:4px 0 12px;color:#c4d8e6;font-size:.9rem}
+.live-grid .model-note{border-left:3px solid #74b6ff;padding-left:10px;font-size:.92rem;color:#c4d8e6}
+.live-grid button:focus-visible,.live-grid summary:focus-visible,.live-grid input:focus-visible,.live-grid select:focus-visible{outline:3px solid #90dfff;outline-offset:2px}
+.live-grid #json-export{margin-top:12px}.live-grid #invest-control[hidden]{display:none}
+@media(max-width:560px){.live-intro{padding:26px 12px}.live-grid>form,.live-grid>.stage-output{padding:14px}.result-cards{grid-template-columns:1fr}.live-grid .stage-output h2{margin-top:0}}
