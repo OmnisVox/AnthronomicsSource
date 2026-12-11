@@ -9,3 +9,7 @@ Gates before production: owner-approved public artifact set; hosted staging runn
 ## v0.3.0 RC verdict
 
 Candidate source is locally testable and ready for isolated Railway staging evaluation, but **not ready for production release**. Account sign-in, container build, hosted parity/performance, browser device QA, strong worker/network isolation and public authentication remain gates. Keep both proposed production domains unchanged.
+
+## Bounded public simulator preview (2026-12-11)
+
+This narrowly scoped preview adds public single-run submission, progress, and filtered result export, following the owner's request to publish the simulator on the garden domain. It does not make the staging API public, change the research site's domain, or remove calibration limitations. Public admissions have a persistent shared quota, a bounded queue, hashed result keys, and a retention window. It is not a multi-tenant production job service or a scale claim.

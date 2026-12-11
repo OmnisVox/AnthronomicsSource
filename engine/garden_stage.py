@@ -22,6 +22,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 from job_worker import clean
+import garden_public
 
 BASE = Path(__file__).resolve().parent
 STATIC = BASE.parent / 'dist'
@@ -72,8 +73,10 @@ def initialize():
         con.execute('CREATE TABLE IF NOT EXISTS audit (time TEXT DEFAULT CURRENT_TIMESTAMP, action TEXT NOT NULL, job_id TEXT, detail TEXT)')
         con.execute('CREATE TABLE IF NOT EXISTS rate_events (subject TEXT NOT NULL, occurred_at REAL NOT NULL)')
         con.execute('CREATE INDEX IF NOT EXISTS rate_events_subject_time ON rate_events(subject,occurred_at)')
+        garden_public.initialize(con)
         # Running processes cannot survive service restart in a controlled state.
         con.execute("UPDATE jobs SET state='failed', error='service_restarted', finished_at=CURRENT_TIMESTAMP WHERE state='running'")
+        garden_public.prune(con,STATE,time.time())
         for row in con.execute("SELECT id FROM jobs WHERE state='queued' ORDER BY submitted_at"):
             QUEUE.append(row['id'])
 
@@ -170,6 +173,28 @@ def dispatch():
         finally:
             with LOCK:ACTIVE.pop(job_id,None)
 
+class BoundedHTTPServer(ThreadingHTTPServer):
+    request_queue_size=64
+    slots=threading.BoundedSemaphore(24)
+
+    def get_request(self):
+        connection,address=super().get_request()
+        connection.settimeout(12)
+        return connection,address
+
+    def process_request(self,request,address):
+        if not self.slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:super().process_request(request,address)
+        except BaseException:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self,request,address):
+        try:super().process_request_thread(request,address)
+        finally:self.slots.release()
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(STATIC),**kwargs)
     def log_message(self,format,*args):pass
@@ -181,6 +206,8 @@ class Handler(SimpleHTTPRequestHandler):
         return bool(token) and hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+token)
     def do_GET(self):
         path=urlsplit(self.path).path
+        if path==garden_public.PREFIX or path.startswith(garden_public.PREFIX+'/'):
+            return garden_public.get(self,sys.modules[__name__],path)
         if path=='/health':
             try:
                 with connect() as con:con.execute('SELECT 1 FROM jobs LIMIT 1').fetchone()
@@ -218,6 +245,7 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
     def do_POST(self):
         path=urlsplit(self.path).path
+        if path==garden_public.PREFIX:return garden_public.submit(self,sys.modules[__name__])
         if not self.auth():return self.respond(401,{'error':{'code':'unauthorized'}})
         if path not in ('/api/v1/validate','/api/v1/jobs','/api/v1/replay'):return self.respond(404,{'error':{'code':'not_found'}})
         try:
@@ -271,4 +299,4 @@ if __name__=='__main__':
         raise SystemExit('ANTH_STAGE_TOKEN required for non-loopback binding')
     initialize()
     threading.Thread(target=dispatch,daemon=True).start()
-    ThreadingHTTPServer((bind,int(os.getenv('PORT','8788'))),Handler).serve_forever()
+    BoundedHTTPServer((bind,int(os.getenv('PORT','8788'))),Handler).serve_forever()

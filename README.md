@@ -8,3 +8,11 @@ python3 reproduce/reproduce.py . --out observed.csv
 ```
 
 The original EconoSim V8.10 engine is under `engine/EconSimV8_10_Package/`. The v0.3.0 release candidate includes a local staging runner; it is not approved for production deployment. Recorded results use synthetic assumptions and do not validate a real economy.
+
+## Bounded public preview
+
+The garden homepage links to `/live.html`, where visitors can run a new V8.10 Python simulation without a staging credential. Recorded laboratories are unchanged. The authenticated `/api/v1` staging API remains separate; do not embed or send its credential to the visitor page.
+
+The public preview permits 12 accepted runs per rolling 24 hours across the service, at most two pending public jobs, and 10–60 people and 1–90 days per job. It shares the existing single engine worker and process resource limits. A random per-run key kept in the page's tab is required to read results. Public results stop being accessible after 48 hours and expire from storage at startup or on a subsequent submission. A global quota is a safety cap for a small preview, not a guarantee of capacity per visitor. Set `ANTH_PUBLIC_RUNS=false` to stop new public submissions without changing the private API or the archive. Keep a single Railway replica with its persistent volume.
+
+Local verification: `python tests/public_preview.py`; optional browser test: `python tests/public_preview_browser.py` with Playwright Chromium installed. The preview uses synthetic assumptions and is not policy-calibrated.
