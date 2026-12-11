@@ -1,6 +1,8 @@
 'use strict';
 (function(){
 const $=id=>document.getElementById('live-'+id), form=$('setup'), start=$('submit');
+const starts=[start,$('submit-settings')].filter(Boolean);
+const setDisabled=value=>starts.forEach(button=>button.disabled=value);
 const endpoint='/api/public/v1/simulations';
 const words={queued:'Waiting for the engine',running:'Simulation running',completed:'Simulation complete',
   failed:'The simulation did not complete', cancelled:'The run was cancelled',
@@ -127,17 +129,19 @@ api(endpoint).then(data=>{
   $('availability').textContent=data.enabled?'Ready · '+data.limits.shared_runs_per_24h+' runs per 24 hours shared across the preview.':words.public_runs_paused;
   if(data.parameters?.days)$('days').max=data.parameters.days.maximum;
   refreshHints();
-  if(data.enabled)start.disabled=false;
+  if(data.enabled)setDisabled(false);
 }).catch(()=>$('availability').textContent=words.unavailable);
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(start.disabled||!features?.enabled)return;
-  start.disabled=true;
+  setDisabled(true);
   result=null;disposeReplay();
   $('new-results').replaceChildren();
   $('json-export').hidden=true;
   $('progress').value=0;
-  $('job-status').textContent='Submitting your experiment…';
+  const jobStatus=$('job-status');
+  jobStatus.textContent='Submitting your experiment…';
+  if(e.submitter===start){jobStatus.tabIndex=-1;jobStatus.focus({preventScroll:true});jobStatus.scrollIntoView({block:'nearest'});}
   try{
     const job=await api(endpoint,payload()), url=endpoint+'/'+job.id, deadline=Date.now()+240000;
     while(Date.now()<deadline){
@@ -151,7 +155,7 @@ form.addEventListener('submit',async e=>{
     }
     $('job-status').textContent='The preview stopped waiting for this run.';
   }catch(e){$('job-status').textContent=words[e.message]||words.unavailable;}
-  finally{start.disabled=false;}
+  finally{setDisabled(false);}
 });
 $('json-export').onclick=()=>{
   if(!result)return;

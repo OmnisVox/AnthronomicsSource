@@ -4,7 +4,7 @@ import re
 dist=Path(__file__).resolve().parents[1]/'dist'
 source=(dist/'live.html').read_text()
 standalone=re.search(r'<main id="main">\s*(.*?)\s*</main>',source,re.S).group(1)
-standalone=standalone.replace('<header class="live-intro">','<div class="live-intro">').replace('</header>','</div>').replace('<h1>','<h2>').replace('</h1>','</h2>')
+standalone=standalone.replace('<header class="live-intro">','<div class="live-intro">').replace('</header>','</div>')
 page=dist/'index.html'
 s=page.read_text()
 start='<!-- LIVE_SIMULATOR_START -->';end='<!-- LIVE_SIMULATOR_END -->'

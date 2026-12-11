@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Run a live simulation | Anthronomics</title>
-<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="staging.css"><link rel="stylesheet" href="live.css"><link rel="stylesheet" href="garden-light.css">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="staging.css"><link rel="stylesheet" href="live.css?v=4"><link rel="stylesheet" href="garden-light.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Primary navigation"><strong>ANTHRONOMICS</strong><a href="/">Research home</a><a href="/#recorded">Recorded laboratory</a></nav>
+<nav aria-label="Primary navigation"><strong>ANTHRONOMICS</strong><a href="/">Simulator</a><a href="/about.html">About</a></nav>
 <main id="main">
 <header class="live-intro">
-<small>ANTHRONOMICS · LIVE RESEARCH LAB</small>
-<h1>How do economic rules change everyday life?</h1>
-<p>Try different rules for the same simulated town. See how many essential orders were filled, who experienced shortages, and how working hours changed. The original EconoSim engine runs your experiment. <strong>It’s a model, not a forecast.</strong></p>
+<h1>Run an economy</h1>
+<p>Try different rules for a simulated town. See who gets their needs met, how work changes, and what happens day by day. <strong>It’s a model, not a forecast.</strong></p>
+<div class="quick-run"><button id="live-submit" form="live-setup" type="submit" disabled>Run simulation</button><span>Start with the defaults, or change them below.</span></div>
 <p id="live-availability" role="status">Checking availability…</p>
 </header>
 <section class="stage-grid live-grid">
@@ -40,7 +40,7 @@
 <label for="live-shock">Simulate a disruption</label><select id="live-shock" name="shock"><option value="none">None</option><option value="primary_material">Raw material shortage</option><option value="production_capacity">Production capacity loss</option><option value="finance_market_haircut">Financial market haircut</option></select>
 <label for="live-severity">Disruption severity (%)</label><input id="live-severity" name="severity" type="number" min="0" max="100" step="1" value="30" aria-describedby="live-shock-hint"><p class="hint" id="live-shock-hint">30 applies a 30% shock to the selected part of the model, from day 6 (or the last day of a shorter run) until the end.</p>
 </details>
-<div class="actions"><button id="live-submit" type="submit" disabled>Run simulation</button></div>
+<div class="actions"><button id="live-submit-settings" type="submit" disabled>Run with these settings</button></div>
 </form>
 <div class="stage-output">
 <h2>2. See what happened</h2><p id="live-job-status" role="status">Run an experiment to see what happened to this town.</p>
@@ -53,6 +53,6 @@
 </main>
 <footer>OmnisVox · Separate from the recorded laboratory · Results depend on your assumptions.</footer>
 <script src="/replay.js?v=1" defer></script>
-<script src="/live.js?v=3" defer></script>
+<script src="/live.js?v=4" defer></script>
 </body>
 </html>

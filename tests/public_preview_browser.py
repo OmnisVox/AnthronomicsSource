@@ -23,6 +23,18 @@ try:
         assert page.locator('body').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(250, 249, 245)'
         run=page.get_by_role('button',name='Run simulation',exact=True)
         expect(run).to_be_enabled(timeout=15000)
+        box=run.bounding_box()
+        assert box and box['y']+box['height']<=page.viewport_size['height']
+        expect(page.get_by_role('heading',name='Run an economy')).to_be_visible()
+        assert 'ANTH-WORK-001' not in page.locator('body').inner_text()
+        expect(page.get_by_role('heading',name='Recorded finance laboratory')).to_have_count(0)
+        page.get_by_role('link',name='About',exact=True).click()
+        page.wait_for_url('**/about.html')
+        expect(page.get_by_role('heading',name='About the Anthronomics model')).to_be_visible()
+        expect(page.get_by_role('heading',name='Recorded finance laboratory')).to_be_visible()
+        page.get_by_role('link',name='Back to the simulator').click()
+        page.wait_for_url(url+'/')
+        expect(run).to_be_enabled(timeout=15000)
         page.get_by_label('Economic rules').select_option('hybrid')
         page.get_by_label('Population',exact=True).fill('10')
         page.get_by_label('Days',exact=True).fill('3')

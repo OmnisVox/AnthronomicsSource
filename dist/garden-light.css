@@ -17,3 +17,10 @@ select,input[type=number],input[type=search],.stage-grid select,.stage-grid inpu
 a:focus-visible,button:focus-visible,select:focus-visible,.live-grid button:focus-visible,.live-grid summary:focus-visible,.live-grid input:focus-visible,.live-grid select:focus-visible{outline:3px solid #916819;outline-offset:3px}
 #simulator .live-intro{padding:12px 0 10px}#simulator .live-grid{border-top:0;padding-top:8px}
 #simulator,#recorded{scroll-margin-top:10px}
+.garden-brand{margin-right:auto;color:var(--navy);font-weight:800;text-decoration:none;letter-spacing:.07em}.garden-nav a:not(.garden-brand){font-size:.94rem}
+.simulator-home #simulator{border:0;padding-top:0}.simulator-home #simulator .live-intro{padding:0 0 8px}
+.simulator-home h1{font-size:clamp(36px,6.4vw,70px);margin:4px 0 8px}.live-intro p{margin:8px 0}
+.live-intro .quick-run{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin-top:12px}
+.quick-run span,.live-intro #live-availability{font-size:.9rem;color:var(--muted)}.quick-run button{min-height:44px}
+.simulator-home .live-grid>form h2,.simulator-home .live-grid .stage-output h2{margin:0 0 4px;font-size:1.35rem}
+.about-hero{padding:28px 0 18px}.about-hero h1{font-size:clamp(36px,6vw,62px)}
