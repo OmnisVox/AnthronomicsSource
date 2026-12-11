@@ -18,3 +18,5 @@ The public preview permits 12 accepted runs per rolling 24 hours across the serv
 The public form takes policy targets in percentages and, for a positive automation target, sends an explicit rollout from day zero to the midpoint of the selected period. The private staging route keeps its existing contract.
 
 Local verification: `python tests/public_preview.py`; optional browser test: `python tests/public_preview_browser.py` with Playwright Chromium installed. The preview uses synthetic assumptions and is not policy-calibrated.
+
+The live form is embedded in the garden homepage. The standalone `/live.html` remains compatible. After editing that form, run `python scripts/sync_live_embed.py` to refresh the homepage. The replay uses six position-and-state samples per model day with the current 24-tick engine. Motion between samples is drawn for readability. It is not a complete transaction log. The accompanying work, essential-order and shortfall totals come from the engine. Only newly completed public runs recorded after the replay release contain those samples.

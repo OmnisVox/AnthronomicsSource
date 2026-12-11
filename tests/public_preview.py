@@ -61,7 +61,7 @@ class Preview(unittest.TestCase):
         self.fail('real engine timed out')
 
     def test_real_run_key_and_unchanged_archive(self):
-        self.assertIn('Run a live simulation',self.call('/')[1])
+        self.assertIn('live-setup',self.call('/')[1])
         self.assertIn('Run simulation',self.call('/live.html')[1])
         self.assertNotIn('fixture-only-private-token',self.call('/live.js')[1])
         self.assertEqual(self.call('/api/v1/jobs',{'days':2})[0],401)
@@ -81,6 +81,17 @@ class Preview(unittest.TestCase):
         self.assertEqual(r['config']['overrides']['config.resource_start'],42)
         self.assertEqual(len(r['daily']),2)
         self.assertIsNotNone(r['metrics']['essential_fill_rate'])
+        trace=r['replay']
+        self.assertEqual((trace['format'],trace['population'],len(trace['days'])),('engine-ticks-v1',10,2))
+        for day in trace['days']:
+            self.assertEqual(len(day['samples']),6)
+            self.assertTrue(all(len(sample[1])==30 for sample in day['samples']))
+            for _,moves in day['samples']:
+                self.assertTrue(all(0<=v<trace['grid'] for i,v in enumerate(moves) if i%3!=2))
+        orders=sum(d['new_essential_orders'] for d in trace['days'])
+        filled=sum(d['fulfilled_essential_orders'] for d in trace['days'])
+        self.assertAlmostEqual(min(1,filled/max(1,orders)),r['metrics']['essential_fill_rate'])
+        self.assertEqual(sum(d['work_hours'] for d in trace['days']),sum(d['employment_hours'] for d in r['daily']))
         self.assertEqual(self.call('/data/runs.json')[0],200)
         self.assertEqual(self.call('/api/v1/validate',{'days':2},headers={'Authorization':'Bearer fixture-only-private-token'})[0],200)
 

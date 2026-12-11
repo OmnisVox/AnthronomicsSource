@@ -138,6 +138,7 @@ def dispatch():
         with connect() as con:
             row=con.execute('SELECT config,state FROM jobs WHERE id=?',(job_id,)).fetchone()
             if not row or row['state']!='queued':continue
+            capture=con.execute("SELECT 1 FROM public_runs WHERE id=?",(job_id,)).fetchone() is not None
             con.execute("UPDATE jobs SET state='running',started_at=? WHERE id=?",(now(),job_id))
         folder=STATE/job_id
         folder.mkdir(exist_ok=True)
@@ -145,7 +146,7 @@ def dispatch():
         begin=time.monotonic()
         try:
             with (folder/'stderr.log').open('wb') as stderr:
-                proc=subprocess.Popen([sys.executable,'-I',str(BASE/'job_worker.py'),str(folder/'config.json'),str(folder/'progress.json'),str(folder/'result.json')],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=stderr,cwd=folder,preexec_fn=limit_child,env={'PATH':os.getenv('PATH','/usr/bin:/bin'),'PYTHONHASHSEED':'0'})
+                proc=subprocess.Popen([sys.executable,'-I',str(BASE/'job_worker.py'),str(folder/'config.json'),str(folder/'progress.json'),str(folder/'result.json'),*(['--record-replay'] if capture else [])],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=stderr,cwd=folder,preexec_fn=limit_child,env={'PATH':os.getenv('PATH','/usr/bin:/bin'),'PYTHONHASHSEED':'0'})
                 with LOCK:ACTIVE[job_id]=proc
                 max_rss=0
                 while proc.poll() is None:

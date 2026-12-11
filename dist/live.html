@@ -3,55 +3,56 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Run a live simulation | Anthronomics</title>
-<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="staging.css"><link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="staging.css"><link rel="stylesheet" href="live.css"><link rel="stylesheet" href="garden-light.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Primary navigation"><strong>ANTHRONOMICS</strong><a href="/">Research home</a><a href="/#simulator">Recorded laboratory</a></nav>
+<nav aria-label="Primary navigation"><strong>ANTHRONOMICS</strong><a href="/">Research home</a><a href="/#recorded">Recorded laboratory</a></nav>
 <main id="main">
 <header class="live-intro">
 <small>ANTHRONOMICS · LIVE RESEARCH LAB</small>
 <h1>How do economic rules change everyday life?</h1>
 <p>Try different rules for the same simulated town. See how many essential orders were filled, who experienced shortages, and how working hours changed. The original EconoSim engine runs your experiment. <strong>It’s a model, not a forecast.</strong></p>
-<p id="availability" role="status">Checking availability…</p>
+<p id="live-availability" role="status">Checking availability…</p>
 </header>
 <section class="stage-grid live-grid">
-<form id="setup">
+<form id="live-setup">
 <h2>1. Set up your town</h2>
 <p class="hint">The defaults are a starting point. For a fair comparison, keep the same seed, town size and duration, then change one setting.</p>
-<label for="regime">Economic rules</label>
-<select id="regime" name="regime" aria-describedby="regime-hint">
+<label for="live-regime">Economic rules</label>
+<select id="live-regime" name="regime" aria-describedby="live-regime-hint">
 <option value="community_dynamic">Community-first</option><option value="pure_market">Market without a safety net</option><option value="market_safety_net">Market with a safety net</option><option value="hybrid">Mixed market and public essentials</option>
 </select>
-<p class="hint" id="regime-hint">Essentials use needs credits. Business profits help fund shared services, and the fund can pay a base dividend.</p>
+<p class="hint" id="live-regime-hint">Essentials use needs credits. Business profits help fund shared services, and the fund can pay a base dividend.</p>
 <div class="live-fields">
-<div><label for="population">Population</label><input id="population" name="population" type="number" min="10" max="60" step="1" value="40" required aria-describedby="population-hint"><p class="hint" id="population-hint">People in the town. 10–60.</p></div>
-<div><label for="days">Days</label><input id="days" name="days" type="number" min="1" max="365" step="1" value="60" required aria-describedby="days-hint"><p class="hint" id="days-hint">Simulated days, not waiting time. Up to one simulated year (365 days).</p></div>
+<div><label for="live-population">Population</label><input id="live-population" name="population" type="number" min="10" max="60" step="1" value="40" required aria-describedby="live-population-hint"><p class="hint" id="live-population-hint">People in the town. 10–60.</p></div>
+<div><label for="live-days">Days</label><input id="live-days" name="days" type="number" min="1" max="365" step="1" value="60" required aria-describedby="live-days-hint"><p class="hint" id="live-days-hint">Simulated days, not waiting time. Up to one simulated year (365 days).</p></div>
 </div>
-<label for="automation">Target labor replaced by automation (%)</label><input id="automation" name="automation" type="number" min="0" max="100" step="1" value="0" required aria-describedby="automation-hint automation-timing">
-<p class="hint" id="automation-hint">Example: 50 means that at full rollout, automation can replace half the labor needed per unit in the model’s production recipes. It doesn’t mean half the people lose their jobs.</p><p class="hint" id="automation-timing">0% turns off this rollout. Community investment is a separate mechanism.</p>
-<div id="invest-control"><label class="check-row" for="invest"><input id="invest" name="invest" type="checkbox" checked> Allow community-funded business investment</label><p class="hint">In the community-first model, the fund can put capital into businesses, including automation. Other presets don’t use this switch.</p></div>
-<details id="advanced"><summary>Advanced assumptions</summary>
-<label for="seed">Random seed</label><input id="seed" name="seed" type="number" min="0" max="2147483647" step="1" value="1" required aria-describedby="seed-hint"><p class="hint" id="seed-hint">A starting number for the model’s random choices. Reuse it when comparing settings; try other seeds to see if a pattern repeats.</p>
-<label for="profit">Share of eligible profits going to the fund (%)</label><input id="profit" name="profit_fund_share" type="number" min="0" max="100" step="1" placeholder="Use preset"><p class="hint">Leave blank for the preset. 30 sends 30% of eligible profits to the shared fund. It is not an income tax.</p>
-<label for="availability-input">New raw material availability (%)</label><input id="availability-input" name="primary_availability" type="number" min="0" max="100" step="1" placeholder="Use model default"><p class="hint">100 means the model’s full supply of new primary material; 0 turns that supply off. This is separate from what the town starts with.</p>
-<label for="reserve">Initial material reserve</label><input id="reserve" name="resource_start" type="number" min="1" max="600" step="1" placeholder="Use model default"><p class="hint">Starting stock in model units, not dollars or tonnes.</p>
-<label for="heterogeneity">Variation between people (%)</label><input id="heterogeneity" name="heterogeneity" type="number" min="0" max="100" step="1" placeholder="Use model default"><p class="hint">0 uses homogeneous settings for this part of the model. 100 uses the full built-in variation.</p>
-<label for="shock">Simulate a disruption</label><select id="shock" name="shock"><option value="none">None</option><option value="primary_material">Raw material shortage</option><option value="production_capacity">Production capacity loss</option><option value="finance_market_haircut">Financial market haircut</option></select>
-<label for="severity">Disruption severity (%)</label><input id="severity" name="severity" type="number" min="0" max="100" step="1" value="30" aria-describedby="shock-hint"><p class="hint" id="shock-hint">30 applies a 30% shock to the selected part of the model, from day 6 (or the last day of a shorter run) until the end.</p>
+<label for="live-automation">Target labor replaced by automation (%)</label><input id="live-automation" name="automation" type="number" min="0" max="100" step="1" value="0" required aria-describedby="live-automation-hint live-automation-timing">
+<p class="hint" id="live-automation-hint">Example: 50 means that at full rollout, automation can replace half the labor needed per unit in the model’s production recipes. It doesn’t mean half the people lose their jobs.</p><p class="hint" id="live-automation-timing">0% turns off this rollout. Community investment is a separate mechanism.</p>
+<div id="live-invest-control"><label class="check-row" for="live-invest"><input id="live-invest" name="invest" type="checkbox" checked> Allow community-funded business investment</label><p class="hint">In the community-first model, the fund can put capital into businesses, including automation. Other presets don’t use this switch.</p></div>
+<details id="live-advanced"><summary>Advanced assumptions</summary>
+<label for="live-seed">Random seed</label><input id="live-seed" name="seed" type="number" min="0" max="2147483647" step="1" value="1" required aria-describedby="live-seed-hint"><p class="hint" id="live-seed-hint">A starting number for the model’s random choices. Reuse it when comparing settings; try other seeds to see if a pattern repeats.</p>
+<label for="live-profit">Share of eligible profits going to the fund (%)</label><input id="live-profit" name="profit_fund_share" type="number" min="0" max="100" step="1" placeholder="Use preset"><p class="hint">Leave blank for the preset. 30 sends 30% of eligible profits to the shared fund. It is not an income tax.</p>
+<label for="live-availability-input">New raw material availability (%)</label><input id="live-availability-input" name="primary_availability" type="number" min="0" max="100" step="1" placeholder="Use model default"><p class="hint">100 means the model’s full supply of new primary material; 0 turns that supply off. This is separate from what the town starts with.</p>
+<label for="live-reserve">Initial material reserve</label><input id="live-reserve" name="resource_start" type="number" min="1" max="600" step="1" placeholder="Use model default"><p class="hint">Starting stock in model units, not dollars or tonnes.</p>
+<label for="live-heterogeneity">Variation between people (%)</label><input id="live-heterogeneity" name="heterogeneity" type="number" min="0" max="100" step="1" placeholder="Use model default"><p class="hint">0 uses homogeneous settings for this part of the model. 100 uses the full built-in variation.</p>
+<label for="live-shock">Simulate a disruption</label><select id="live-shock" name="shock"><option value="none">None</option><option value="primary_material">Raw material shortage</option><option value="production_capacity">Production capacity loss</option><option value="finance_market_haircut">Financial market haircut</option></select>
+<label for="live-severity">Disruption severity (%)</label><input id="live-severity" name="severity" type="number" min="0" max="100" step="1" value="30" aria-describedby="live-shock-hint"><p class="hint" id="live-shock-hint">30 applies a 30% shock to the selected part of the model, from day 6 (or the last day of a shorter run) until the end.</p>
 </details>
-<div class="actions"><button id="submit" type="submit" disabled>Run simulation</button></div>
+<div class="actions"><button id="live-submit" type="submit" disabled>Run simulation</button></div>
 </form>
 <div class="stage-output">
-<h2>2. See what happened</h2><p id="job-status" role="status">Run an experiment to see what happened to this town.</p>
-<progress id="progress" value="0" max="100" aria-label="Simulation progress"></progress>
-<div id="new-results"></div>
-<button id="json-export" type="button" hidden>Download result JSON</button>
+<h2>2. See what happened</h2><p id="live-job-status" role="status">Run an experiment to see what happened to this town.</p>
+<progress id="live-progress" value="0" max="100" aria-label="Simulation progress"></progress>
+<div id="live-new-results"></div>
+<button id="live-json-export" type="button" hidden>Download result JSON</button>
 <noscript>Turn on JavaScript to run the live simulation.</noscript>
 </div>
 </section>
 </main>
 <footer>OmnisVox · Separate from the recorded laboratory · Results depend on your assumptions.</footer>
-<script src="/live.js?v=2" defer></script>
+<script src="/replay.js?v=1" defer></script>
+<script src="/live.js?v=3" defer></script>
 </body>
 </html>

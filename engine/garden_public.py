@@ -77,7 +77,7 @@ def submit(h,s):
 
 def get(h,s,path):
     if path==PREFIX:
-        return h.respond(200,{'enabled':enabled(),'engine':s.ENGINE_VERSION,
+        return h.respond(200,{'enabled':enabled(),'engine':s.ENGINE_VERSION,'replay_format':'engine-ticks-v1',
             'parameters':{**s.PARAMS,'population':{**s.PARAMS['population'],'maximum':MAX_POP},'days':{**s.PARAMS['days'],'maximum':MAX_DAYS}},
             'limits':{'shared_runs_per_24h':LIMIT,'max_pending':PENDING,
                       'retention_hours':RETENTION//3600,'max_run_seconds':s.TIMEOUT}})
@@ -95,7 +95,7 @@ def get(h,s,path):
         result=json.loads(row['result'])
         return h.respond(200,{'id':ident,'engine':s.ENGINE_VERSION,'category':'newly_executed_simulation',
             'config':config,'metrics':{k:result['raw'][0].get(k) for k in METRICS},
-            'human_outcomes':result.get('derived_human_outcomes',{}),
+            'human_outcomes':result.get('derived_human_outcomes',{}),'replay':result.get('replay'),
             'daily':[{'day':i,'employment_hours':r.get('employment_hours'),'automation_level':r.get('automation_level')} for i,r in enumerate(result['daily'],1)]})
     finished=row['state']=='completed'
     progress={'completed_days':config['days'] if finished else 0,'total_days':config['days']}

@@ -1,5 +1,6 @@
 'use strict';
-const $=id=>document.getElementById(id), form=$('setup'), start=$('submit');
+(function(){
+const $=id=>document.getElementById('live-'+id), form=$('setup'), start=$('submit');
 const endpoint='/api/public/v1/simulations';
 const words={queued:'Waiting for the engine',running:'Simulation running',completed:'Simulation complete',
   failed:'The simulation did not complete', cancelled:'The run was cancelled',
@@ -20,7 +21,7 @@ const regimes={
   pure_market:['Market without a safety net','Essentials are purchased from private businesses, owners keep the profits, and no income-tax-funded benefit is modeled.'],
   market_safety_net:['Market with a safety net','Essentials are purchased in the market; taxes fund payments designed to bring low incomes toward a benefit floor.'],
   hybrid:['Mixed market and public essentials','Food and healthcare use needs credits, while clothing, transport and recreation are bought in markets.']};
-let result,features;
+let result,features,disposeReplay=()=>{};
 function refreshHints(){
   const regime=$('regime').value;
   $('regime-hint').textContent=regimes[regime][1];
@@ -85,7 +86,7 @@ function trend(daily){
   svg.setAttribute('role','img');svg.setAttribute('aria-label','Daily employment hours, from day '+pts[0].day+' to '+pts.at(-1).day+', vertical scale zero to '+num(peak)+' hours.');
   const line=document.createElementNS(svg.namespaceURI,'polyline');
   line.setAttribute('points',pts.map(p=>[14+(p.day-pts[0].day)*572/(pts.at(-1).day-pts[0].day),140-124*p.employment_hours/peak].join(',')).join(' '));
-  line.setAttribute('fill','none');line.setAttribute('stroke','#6fd7cf');line.setAttribute('stroke-width','3');svg.append(line);
+  line.setAttribute('fill','none');line.setAttribute('stroke','#16685d');line.setAttribute('stroke-width','3');svg.append(line);
   const area=node('div');area.append(node('h3','Hours worked over time'),svg,
     node('p','Town total, not number of people with jobs. Day '+pts[0].day+': '+num(pts[0].employment_hours)+' hours. Day '+pts.at(-1).day+': '+num(pts.at(-1).employment_hours)+' hours. Scale: 0–'+num(peak)+' hours.','chart-notes'));
   return area;
@@ -116,7 +117,9 @@ function show(data){
   const contents=[title,summary,node('p',prose.join(' ')),cards];
   const work=trend(daily);if(work)contents.push(work);
   contents.push(detail,node('p','This is one simulated town under '+regimes[c.regime][0]+' rules. It does not tell us what caused an outcome by itself. To compare, rerun with the same seed, size and duration and change one assumption.','model-note'));
-  $('new-results').replaceChildren(...contents);
+  const out=$('new-results');
+  disposeReplay();out.replaceChildren(...contents);
+  disposeReplay=window.mountTownReplay?.(data.replay,out)||(()=>{});
   $('json-export').hidden=false;
 }
 api(endpoint).then(data=>{
@@ -130,7 +133,7 @@ form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(start.disabled||!features?.enabled)return;
   start.disabled=true;
-  result=null;
+  result=null;disposeReplay();
   $('new-results').replaceChildren();
   $('json-export').hidden=true;
   $('progress').value=0;
@@ -157,3 +160,4 @@ $('json-export').onclick=()=>{
   a.download='anthronomics-'+result.id+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+})();

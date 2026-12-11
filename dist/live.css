@@ -12,5 +12,17 @@
 .result-card meter{display:block;width:100%;margin:9px 0;color:#6fd7cf}.chart-notes{margin:4px 0 12px;color:#c4d8e6;font-size:.9rem}
 .live-grid .model-note{border-left:3px solid #74b6ff;padding-left:10px;font-size:.92rem;color:#c4d8e6}
 .live-grid button:focus-visible,.live-grid summary:focus-visible,.live-grid input:focus-visible,.live-grid select:focus-visible{outline:3px solid #90dfff;outline-offset:2px}
-.live-grid #json-export{margin-top:12px}.live-grid #invest-control[hidden]{display:none}
+.live-grid #live-json-export{margin-top:12px}.live-grid #invest-control[hidden]{display:none}
 @media(max-width:560px){.live-intro{padding:26px 12px}.live-grid>form,.live-grid>.stage-output{padding:14px}.result-cards{grid-template-columns:1fr}.live-grid .stage-output h2{margin-top:0}}
+.town-replay{margin-top:20px;min-width:0}.town-replay h3{margin:0 0 4px}
+.town-map{display:block;max-width:430px;width:100%;margin:9px auto;border:1px solid #cbd9df;background:#fff;border-radius:10px}
+.town-map .place-label{fill:#213349;stroke:#fff;stroke-width:3px;paint-order:stroke;font-size:13px;font-weight:750}
+.replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.replay-controls button{padding:8px 11px;min-height:42px}.replay-day{order:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.town-replay input[type=range]{width:100%;accent-color:#123a60;cursor:pointer}
+.replay-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.replay-metrics>div{background:#f3f6f8;border:1px solid #dce6eb;padding:8px;border-radius:7px;line-height:1.3}
+.replay-metrics span{display:block;font-size:.84rem}.replay-metrics strong{display:block;font-weight:800;font-size:1.14rem}
+.replay-totals{font-size:.94rem}.replay-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px 12px}
+.replay-legend li{display:flex;gap:6px;align-items:center;font-size:.82rem}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+@media(max-width:390px){.replay-controls{gap:5px}.replay-controls button{padding:8px}.replay-metrics>div{padding:6px}}
