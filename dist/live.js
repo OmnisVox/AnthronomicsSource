@@ -120,8 +120,9 @@ function show(data){
   const work=trend(daily);if(work)contents.push(work);
   contents.push(detail,node('p','This is one simulated town under '+regimes[c.regime][0]+' rules. It does not tell us what caused an outcome by itself. To compare, rerun with the same seed, size and duration and change one assumption.','model-note'));
   const out=$('new-results');
-  disposeReplay();out.replaceChildren(...contents);
-  disposeReplay=window.mountTownReplay?.(data.replay,out)||(()=>{});
+  disposeReplay();out.replaceChildren();
+  disposeReplay=window.mountVisualEconomy?.(data,out)||window.mountTownReplay?.(data.replay,out)||(()=>{});
+  out.append(...contents);
   $('json-export').hidden=false;
 }
 api(endpoint).then(data=>{

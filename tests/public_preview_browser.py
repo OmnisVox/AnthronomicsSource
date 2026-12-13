@@ -32,6 +32,9 @@ try:
         page.wait_for_url('**/about.html')
         expect(page.get_by_role('heading',name='About the Anthronomics model')).to_be_visible()
         expect(page.get_by_role('heading',name='Recorded finance laboratory')).to_be_visible()
+        expect(page.locator('a[href*="visual.html"]')).to_have_count(0)
+        v810=page.request.get(url+'/v810.html')
+        assert v810.ok and 'href="visual.html"' not in v810.text()
         page.get_by_role('link',name='Back to the simulator').click()
         page.wait_for_url(url+'/')
         expect(run).to_be_enabled(timeout=15000)
@@ -53,6 +56,19 @@ try:
         assert report['config']['overrides']['transition.end_day']==1 and report['daily'][-1]['automation_level']==.5
         expect(page.get_by_role('heading',name='Essential orders filled')).to_be_visible()
         expect(page.get_by_role('img',name='Daily employment hours',exact=False)).to_be_visible()
+        visual=page.get_by_role('region',name='Visual Economy')
+        expect(visual.get_by_role('heading',name='Visual Economy')).to_be_visible()
+        expect(visual.locator('.visual-cards strong').nth(0)).to_have_text(str(report['replay']['days'][0]['fulfilled_essential_orders']).removesuffix('.0'))
+        expect(visual.locator('.visual-cards strong').nth(1)).to_have_text(str(len(report['replay']['days'][0]['shortfall_agents']))+' of 10')
+        assert sum(int(v) for v in visual.locator('.visual-flows dd').all_text_contents())==10
+        visual.get_by_role('slider',name='Visualization day').fill('3')
+        expect(visual.locator('.visual-clock')).to_contain_text('Day 3 of 3')
+        expect(visual.locator('.visual-cards strong').nth(3)).to_have_text('50%')
+        assert visual.evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(250, 249, 245)'
+        visual.get_by_role('button',name='Play visualization').click()
+        expect(visual.get_by_role('button',name='Pause visualization')).to_be_visible()
+        visual.get_by_role('button',name='Pause visualization').click()
+        visual.get_by_text('Open the detailed town map').click()
         expect(page.get_by_role('heading',name='Replay your town')).to_be_visible()
         expect(page.get_by_text('Through day 1:',exact=False)).to_be_visible()
         first=page.locator('.replay-agent').first
