@@ -1,0 +1,19 @@
+.production-color::after{content:"White"}
+.garden-embed .production-color::after{content:"Slate"}
+.garden-embed{color-scheme:light;--bg:#faf9f5;--panel:#fff;--panel2:#f7faf9;--line:#dbe2e5;--text:#162c42;--muted:#536477;--good:#206448;--warn:#775510;--bad:#a62e49}
+.garden-embed body{background:var(--bg);min-height:0}
+.garden-embed .standalone-banner,.garden-embed .head h1,.garden-embed .head .sub{display:none}
+.garden-embed .app{padding:4px 0 12px}
+.garden-embed .card,.garden-embed .panel,.garden-embed .control,.garden-embed .badge,.garden-embed .chip,.garden-embed select,.garden-embed .reportBox,.garden-embed .reportStat{background:var(--panel);border-color:var(--line);color:var(--text);box-shadow:none}
+.garden-embed .value.good,.garden-embed .verdict.good{color:var(--good)}
+.garden-embed .value.warn,.garden-embed .verdict.warn{color:var(--warn)}
+.garden-embed .value.bad,.garden-embed .verdict.bad{color:var(--bad)}
+.garden-embed .worldWrap{background:radial-gradient(circle at 18% 25%,#e8f6ed,transparent 26%),radial-gradient(circle at 82% 28%,#e8f0fb,transparent 24%),#faf9f5}
+.garden-embed #chart,.garden-embed .log,.garden-embed .bar{background:#f5f8f7;border-color:var(--line);color:var(--text)}
+.garden-embed .legend,.garden-embed .footer,.garden-embed .explain{color:var(--muted)}
+.garden-embed .report{position:static;background:none;padding:0 0 12px}
+.garden-embed .reportBox{width:100%;max-height:none}
+.garden-replay #demoSetup,.garden-replay .shock,.garden-replay .danger,.garden-replay #log,.garden-replay #logTitle,.garden-replay #logPanel,.garden-replay .barRow,.garden-replay .worldHud{display:none}
+.garden-replay .main{grid-template-columns:1fr}
+.garden-replay .main>div:last-child{display:none}
+.garden-replay #gardenDayControls{margin-top:10px}

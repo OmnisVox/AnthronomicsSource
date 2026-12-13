@@ -84,7 +84,9 @@ def execute(config, progress_path=None, *, capture_replay=False):
             replay['days'].append({'day':day,'samples':samples,'shortfall_agents':shortfall,
                 'new_essential_orders':row.get('essential_orders_created'),
                 'fulfilled_essential_orders':row.get('essential_orders_fulfilled'),
-                'work_hours':ledger.get('employment_hours')})
+                'work_hours':ledger.get('employment_hours'),
+                'visual': {k:row.get(k) for k in ('ecology','resources','wealth','gini','production_completed',
+                                                 'eco_interventions','resource_interventions')}})
         if progress_path is not None:
             write_atomic(progress_path, {'completed_days': day, 'total_days': p['days'], 'fraction': day / p['days']})
     summary = engine.summarize(sim, 0, min(30, p['days']))

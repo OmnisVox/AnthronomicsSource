@@ -122,6 +122,11 @@ function show(data){
   const out=$('new-results');
   disposeReplay();out.replaceChildren();
   disposeReplay=window.mountVisualEconomy?.(data,out)||window.mountTownReplay?.(data.replay,out)||(()=>{});
+  if(document.getElementById('original-visual-frame')){
+    const a=node('a','Play this run in the original animation');a.href='#original-animation';
+    const link=node('p');link.append(a);out.prepend(link);
+    window.dispatchEvent(new CustomEvent('anthronomics-visual-result',{detail:{replay:data.replay,daily:data.daily}}));
+  }
   out.append(...contents);
   $('json-export').hidden=false;
 }

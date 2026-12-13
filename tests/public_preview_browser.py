@@ -83,6 +83,25 @@ try:
         page.get_by_role('button',name='Pause replay').click()
         expect(page.get_by_role('button',name='Play replay')).to_be_visible()
         assert len(report['replay']['days'])==3
+        page.get_by_role('link',name='Play this run in the original animation').click()
+        original=page.frame_locator('#original-visual-frame')
+        expect(original.locator('#status')).to_have_text('Research run ready')
+        expect(original.locator('#supplyBtn')).to_be_hidden()
+        expect(original.locator('#world')).to_be_visible()
+        expect(original.locator('#day')).to_have_text('1 / 3')
+        expected=report['replay']['days'][0]['visual']['resources']
+        assert expected is not None
+        expect(original.locator('#resources')).to_have_text(original.locator('body').evaluate('(el, v)=>new Intl.NumberFormat(undefined,{maximumFractionDigits:1}).format(v)',expected))
+        eco=report['replay']['days'][0]['visual']['ecology']
+        assert 0 <= eco <= 100
+        expect(original.locator('#eco')).to_have_text(original.locator('body').evaluate('(el, v)=>new Intl.NumberFormat(undefined,{maximumFractionDigits:1}).format(v)',eco))
+        original.get_by_role('slider',name='Research replay day').fill('3')
+        expect(original.locator('#day')).to_have_text('3 / 3')
+        original.get_by_role('button',name='Play research run').click()
+        expect(original.locator('#status')).to_have_text('Playing research run')
+        expect(original.locator('#day')).to_have_text('1 / 3')
+        original.get_by_role('button',name='Pause',exact=False).click()
+        expect(original.locator('#status')).to_have_text('Research replay paused')
         assert not errors,errors
         print('Browser verified inline mobile run, light theme, results, replay controls, and JSON export.')
 finally:
