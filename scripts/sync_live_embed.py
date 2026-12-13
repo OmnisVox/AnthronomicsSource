@@ -7,6 +7,16 @@ standalone=re.search(r'<main id="main">\s*(.*?)\s*</main>',source,re.S).group(1)
 standalone=standalone.replace('<header class="live-intro">','<div class="live-intro">').replace('</header>','</div>')
 page=dist/'index.html'
 s=page.read_text()
+# The homepage owns the connected canvas; the standalone runner stays compact.
+animation=re.search(r'<section id="original-animation".*?</section>',s,re.S)
+if animation:
+    s=s[:animation.start()]+s[animation.end():]
+    settings='<section class="stage-grid live-grid">'
+    assert standalone.count(settings)==1,'simulator settings markup changed'
+    standalone=standalone.replace(settings,animation.group()+'\n'+settings,1)
+    hint='<span>Start with the defaults, or change them below.</span>'
+    assert standalone.count(hint)==1,'quick-run hint changed'
+    standalone=standalone.replace(hint,'<a href="#live-setup">Adjust simulation settings</a>',1)
 start='<!-- LIVE_SIMULATOR_START -->';end='<!-- LIVE_SIMULATOR_END -->'
 embed=f'{start}\n<section id="simulator" aria-label="Interactive economic simulator">\n{standalone}\n</section>\n{end}'
 if start in s:

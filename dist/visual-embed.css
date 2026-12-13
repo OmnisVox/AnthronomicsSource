@@ -17,3 +17,5 @@
 .garden-replay .main{grid-template-columns:1fr}
 .garden-replay .main>div:last-child{display:none}
 .garden-replay #gardenDayControls{margin-top:10px}
+.garden-embed .main{grid-template-columns:1fr}
+.garden-embed .controls{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}

@@ -26,3 +26,9 @@
 .replay-totals{font-size:.94rem}.replay-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px 12px}
 .replay-legend li{display:flex;gap:6px;align-items:center;font-size:.82rem}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 @media(max-width:390px){.replay-controls{gap:5px}.replay-controls button{padding:8px}.replay-metrics>div{padding:6px}}
+.live-grid .settings-label{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:6px;margin:10px 0 2px}
+.live-grid .settings-label>label{margin:0}
+.live-grid .settings-info{display:inline-grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;background:radial-gradient(circle,transparent 9px,currentColor 9.5px,currentColor 10.5px,transparent 11px);color:var(--ink,#162c42);box-shadow:none}
+.live-grid .settings-popover{position:absolute;top:100%;right:0;z-index:4;width:min(100%,320px);min-width:min(190px,100%);padding:10px 12px;background:#fff;color:#162c42;border:1px solid #9aadb9;border-radius:8px;box-shadow:0 6px 18px #162c4222;font-size:.9rem;line-height:1.45}
+.live-grid .settings-popover p{margin:0;color:#162c42}
+.live-grid .settings-popover p+p{margin-top:6px}
