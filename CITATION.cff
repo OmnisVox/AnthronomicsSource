@@ -10,6 +10,7 @@ authors:
     name-suffix: "Jr."
     alias: "Adrian Von Epic"
     affiliation: "OmnisVox Research"
+doi: "10.5281/zenodo.25308504"
 repository-code: "https://github.com/OmnisVox/AnthronomicsSource"
 url: "https://anthronomics.garden"
 license: Unlicense
