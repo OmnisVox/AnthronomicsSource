@@ -1,0 +1,21 @@
+{
+  "title": "Anthronomics: an open agent-based simulation of a dual-ledger economy through automation",
+  "upload_type": "software",
+  "description": "<p>Anthronomics (EconSim V8.x) is an agent-based simulation of a dual-ledger economy. One ledger provides essentials in kind through a community fund paid from business profit; the other is a market in which contribution is rewarded. The engine conserves money in every run and compares the design against market, safety-net and hybrid systems in the same simulated economy under automation scenarios.</p><p>All parameters are synthetic. Results are model outputs under stated assumptions, not forecasts of real economies. The archive includes the engine, raw results, research reports with their caveats, and a reproduction script (reproduce/README.md).</p><p>Live simulator: https://anthronomics.garden. Research site: https://anthronomics.site.</p>",
+  "creators": [
+    {
+      "name": "Von Epic, Adrian",
+      "affiliation": "OmnisVox Research"
+    }
+  ],
+  "license": "unlicense",
+  "access_right": "open",
+  "keywords": [
+    "agent-based model",
+    "automation",
+    "economic simulation",
+    "basic income",
+    "social floor",
+    "dual-ledger economy"
+  ]
+}
