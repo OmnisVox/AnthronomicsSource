@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this simulator or its results, please cite it as below."
+type: software
+title: "Anthronomics: an open agent-based simulation of a dual-ledger economy through automation"
+version: "0.3.0"
+date-released: "2026-12-16"
+authors:
+  - given-names: "Robert Eugene"
+    family-names: "Todd"
+    name-suffix: "Jr."
+    alias: "Adrian Von Epic"
+    affiliation: "OmnisVox Research"
+repository-code: "https://github.com/OmnisVox/AnthronomicsSource"
+url: "https://anthronomics.garden"
+license: Unlicense
+abstract: >-
+  Anthronomics (EconSim V8.x) is an agent-based simulation of a dual-ledger
+  economy. One ledger provides essentials in kind through a community fund
+  paid from business profit; the other is a market in which contribution is
+  rewarded. The engine conserves money in every run and compares the design
+  against market, safety-net and hybrid systems in the same simulated economy
+  under automation scenarios. All parameters are synthetic; results are model
+  outputs under stated assumptions, not forecasts of real economies. The
+  repository includes the engine, raw results, research reports with their
+  caveats, and a reproduction script.
+keywords:
+  - agent-based model
+  - automation
+  - economic simulation
+  - basic income
+  - social floor
+  - dual-ledger economy
+  - public domain
