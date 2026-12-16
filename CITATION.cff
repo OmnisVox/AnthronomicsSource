@@ -5,8 +5,10 @@ title: "Anthronomics: an open agent-based simulation of a dual-ledger economy th
 version: "0.3.0"
 date-released: "2026-12-16"
 authors:
-  - given-names: "Adrian"
-    family-names: "Von Epic"
+  - given-names: "Robert Eugene"
+    family-names: "Todd"
+    name-suffix: "Jr."
+    alias: "Adrian Von Epic"
     affiliation: "OmnisVox Research"
 repository-code: "https://github.com/OmnisVox/AnthronomicsSource"
 url: "https://anthronomics.garden"
