@@ -1,4 +1,6 @@
 # Anthronomics simulator source
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308504.svg)](https://doi.org/10.5281/zenodo.25308504)
+
 Code and fixtures for [anthronomics.garden](https://anthronomics.garden/). The main research site is [anthronomics.site](https://anthronomics.site/), with code in [OmnisVox/Anthronomics](https://github.com/OmnisVox/Anthronomics).
 
 Start with [Reproduce it or prove it wrong](reproduce/README.md). Run the recorded UI with `python3 -m http.server 8000 --directory dist`. Running the Python engine and reviewer challenge requires Python 3.12, without additional Python packages:
@@ -22,3 +24,9 @@ Local verification: `python tests/public_preview.py`; optional browser test: `py
 The garden homepage opens directly to the live form and its quick-run button. The About page at `/about.html` keeps the recorded experiments, methodology, and archive. The standalone `/live.html` remains compatible. After editing that form, run `python scripts/sync_live_embed.py` to refresh the homepage. The replay uses six position-and-state samples per model day with the current 24-tick engine. Motion between samples is drawn for readability. It is not a complete transaction log. The accompanying work, essential-order and shortfall totals come from the engine. Only newly completed public runs recorded after the replay release contain those samples.
 
 The homepage Visual Economy dashboard uses the public run's recorded engine trace and daily results. Activity links count residents in a sampled state, not transactions. The original illustrative animation appears on the homepage at `#original-animation`, using the same `visual.html` source with Garden light styling. Before a run the canvas shows the independent illustrative demo. A completed research run switches it to engine playback, using sampled positions and recorded daily outcomes. Secondary pages do not link to the standalone URL.
+
+## How to cite
+
+Todd Jr., R. E. (2026). *Anthronomics: an open agent-based simulation of a dual-ledger economy through automation* (Version v0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25308504
+
+GitHub's "Cite this repository" button gives the same citation in other formats. Results are synthetic model outputs under stated assumptions, not forecasts about real economies.
