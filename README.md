@@ -1,4 +1,7 @@
-# Anthronomics simulator source
+# Anthronomics — open agent-based simulation of a dual-ledger economic floor
+
+Anthronomics is an open agent-based economic simulation of a dual-ledger economic floor — essentials provided in kind through a community fund alongside a market — tested head to head against a well-funded cash safety net across 12 matched seeds, with corrected 12-seed results. A universal basic income alternative for a post-scarcity economy: community ownership, cooperative economics, and an economic floor designed for automation displacement, with seedable runs and reproducible configs. Main site: [anthronomics.site](https://anthronomics.site). Apache 2.0.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308504.svg)](https://doi.org/10.5281/zenodo.25308504)
 
 Code and fixtures for [anthronomics.garden](https://anthronomics.garden/). The main research site is [anthronomics.site](https://anthronomics.site/), with code in [OmnisVox/Anthronomics](https://github.com/OmnisVox/Anthronomics).
